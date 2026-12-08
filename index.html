@@ -4,6 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>PlayOne 雲端帳務看板</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#8ba09e">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="PlayOne帳務">
     <style>
         :root {
             --bg-color: #f0eee9;
@@ -34,7 +39,7 @@
         .container { padding: 10px; display: flex; flex-direction: column; gap: 12px; }
         .user-card { background: var(--card-bg); border-radius: 12px; padding: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); border: 1px solid var(--border-color); border-left: 6px solid var(--header-bg); cursor: pointer; }
         .card-header { display: flex; justify-content: space-between; align-items: center; min-width: 0; height: 32px; overflow: hidden; }
-        .user-name { font-size: 16px; font-weigh.user-name { font-size: 16px; font-weight: bold; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; flex: 1; margin-right: 8px; }t: bold; }
+        .user-name { font-size: 16px; font-weight: bold; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; flex: 1; margin-right: 8px; }t: bold; }
         .card-amount { font-size: 18px; font-weight: bold; color: var(--accent-gold); }
         .card-detail { display: none; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border-color); font-size: 13px; color: var(--text-muted); }
         .card-detail.open { display: block; }
@@ -218,6 +223,9 @@
             renderUI();
         }
         fetchData();
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('./sw.js');
+        }
     </script>
 </body>
 </html>
