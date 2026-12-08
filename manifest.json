@@ -1,0 +1,15 @@
+{
+  "name": "PlayOne 雲端帳務看板",
+  "short_name": "PlayOne帳務",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f0eee9",
+  "theme_color": "#8ba09e",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
